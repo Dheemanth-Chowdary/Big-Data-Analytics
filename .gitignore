@@ -1,0 +1,9 @@
+Docker/
+data/*.zip
+data/*.part
+*.zip
+*.pdf
+__pycache__/
+*.pyc
+.env
+outputs/logs/

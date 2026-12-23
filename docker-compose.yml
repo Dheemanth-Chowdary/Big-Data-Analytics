@@ -1,0 +1,22 @@
+name: medialert
+services:
+  medialert:
+    build: .
+    image: medialert:1.0
+    container_name: medialert
+    hostname: medialert
+    environment:
+      QUARTERS: ${QUARTERS:-2026q2 2026q3}
+    ports:
+      - "127.0.0.1:8501:8501"
+      - "127.0.0.1:50070:50070"
+      - "127.0.0.1:8088:8088"
+      - "127.0.0.1:16010:16010"
+    volumes:
+      - ./data:/project/data
+      - ./outputs:/project/outputs
+      - medialert_state:/state
+    init: true
+    stop_grace_period: 90s
+volumes:
+  medialert_state:
