@@ -18,7 +18,7 @@ RUN get_package sqoop sqoop/1.4.7/sqoop-1.4.7.bin__hadoop-2.6.0.tar.gz
 RUN curl -fsSL --retry 5 -o /opt/sqoop/lib/mysql-connector-java-5.1.49.jar \
       https://repo1.maven.org/maven2/mysql/mysql-connector-java/5.1.49/mysql-connector-java-5.1.49.jar
 
-COPY requirements.txt /project/requirements.txt
+COPY requirements-docker.txt /project/requirements.txt
 RUN pip3 install --no-cache-dir -r /project/requirements.txt
 
 ENV JAVA_HOME=/opt/java HADOOP_HOME=/opt/hadoop HIVE_HOME=/opt/hive \
